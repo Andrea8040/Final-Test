@@ -34,6 +34,7 @@ Los page objects aíslan los selectores y las interacciones con la página; las 
 - .NET SDK 10
 - Google Chrome instalado
 - Acceso a Internet durante la primera ejecución para restaurar paquetes y permitir que Selenium Manager resuelva el controlador del navegador
+-   Desde Windows, usar PowerShell o el terminal integrado de VS Code.
 
 ## Ejecutar
 
@@ -50,6 +51,7 @@ $env:SAUCEDEMO_HEADLESS = "false"
 dotnet test .\FinalTestEpam\FinalTestEpam.csproj
 ```
 
+
 La ejecución headless está activada por defecto. Los mensajes con hora UTC, nombre de prueba y acciones se escriben en la salida de progreso de NUnit.
 
 ## Datos de acceso
@@ -61,3 +63,30 @@ $env:SAUCEDEMO_USERNAME = "standard_user"
 $env:SAUCEDEMO_PASSWORD = "secret_sauce"
 dotnet test .\FinalTestEpam\FinalTestEpam.csproj
 ```
+## Casos de prueba
+
+### UC-1: Login con username y password vacio
+
+- Abre la pagina principal de SauceDemo.
+- Ingresa el usuario `standard_user`.
+- Deja el campo password vacio.
+- Hace clic en Login.
+- Verifica que se muestre el mensaje `Password is required`.
+
+### UC-2: Login con credenciales validas
+
+- Inicia sesion con `standard_user` y `secret_sauce`.
+- Verifica que el menu hamburguesa sea visible.
+- Verifica que el texto del logo sea `Swag Labs`.
+- Verifica que el icono del carrito sea visible.
+- Verifica que el selector de ordenamiento este visible.
+- Verifica que se carguen los productos del inventario.
+
+### UC-3: Agregar un producto al carrito
+
+- Inicia sesion con credenciales validas.
+- Abre el detalle del primer producto.
+- Hace clic en el boton Add to cart.
+- Verifica que el badge del carrito muestre la cantidad `1`.
+
+
